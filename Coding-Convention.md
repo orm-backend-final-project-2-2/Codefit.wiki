@@ -30,7 +30,7 @@ resolve = 문제를 해결할 때 사용합니다.
 close = 단순히 이슈를 닫을 때 사용합니다.
 
 기능은 모두 동일하지만 의미를 담아 작성해주세요.
-
+```
 ✨(blog): Create post model
 
 Create Post model in blog app
@@ -39,7 +39,7 @@ Create Post model in blog app
 - add image
 
 closes #1 #2 fixes #3 #4
-
+```
 ### 브런치 관리 전략
 
 ![image](https://github.com/orm-backend-final-project-2-2/final-project-server/assets/118428615/16927ca4-7eb4-4082-bc97-4374fea777b4)
