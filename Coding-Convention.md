@@ -10,17 +10,20 @@ https://yosseulsin-job.github.io/Google-Python-Style-Guide-kor/#s1.1
 ### 커밋 컨벤션
 
 커밋의 가장 처음은 해당 커밋의 성격을 가장 잘 나타낼 수 있는 [Gitmoji](https://inpa.tistory.com/entry/GIT-%E2%9A%A1%EF%B8%8F-Gitmoji-%EC%82%AC%EC%9A%A9%EB%B2%95-Gitmoji-cli)🚚로 시작합니다.
-✨(blog): Create post model
+
+ex)✨(blog): Create post model
+
 gitmoji로 작업의 성질을 나타낸 후, 변경이 일어난 범위를 적고, 한 문장으로 나타낼 수 있는 요약을 씁니다.
 
 그 아래 한 칸을 띈 후, 해당 커밋에 대한 자세한 설명을 적습니다.
-Create Post model in blog app
+ex)Create Post model in blog app
 - add title
 - add content
 - add image
 
 마지막으로 한 칸을 띈 뒤에 이슈를 조작하는 문장을 적습니다.
-closes #1 #2 fixes #3 #4
+
+ex)closes #1 #2 fixes #3 #4
 
 fix = 버그 이슈를 해결할 때 사용합니다.
 resolve = 문제를 해결할 때 사용합니다.
