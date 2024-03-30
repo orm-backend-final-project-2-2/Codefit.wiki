@@ -65,10 +65,15 @@ develop 브런치에서 필요에 따라 분기하며, 예상 기능 명을 포�
 코드 리뷰 & approve, 테스트 통과를 만족한 후에 merge합니다.
 
 #### release
-배포가 필요한 시점에 main 브런치에서 release-버전명으로 분기합니다.
+배포가 필요한 시점에 main 브런치에서 release-버전명으로 분기합니다.!
 배포를 위한 준비가 끝나면 main으로 병합되고, 병합 전에 테스트를 통과한다면 Github Actions에서 설정된 자동 배포 스크립트를 동작시킵니다.
 
 #### hotfix
 main branch에서 오류가 발생했을 시 분기합니다.
 먼저 확인된 에러에 대한 이슈를 작성한 후, hotfix-#이슈 브런치를 생성합니다.
 hotfix 브런치에서 오류를 해결한 후에는 main 브런치에 우선 병합하고, develop 브런치로도 병합합니다.
+
+### Gitignore
+
+.gitignore 파일은 필요없는 파일이 저장소에 추가되는것을 막습니다.
+![https://www.toptal.com/developers/gitignore](gitignore.io)에서 필요한 gitignore를 사용하되, 특별히 필요한 사항이 있다면 이후에 추가합니다.
