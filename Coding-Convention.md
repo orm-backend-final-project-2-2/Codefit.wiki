@@ -76,4 +76,4 @@ hotfix 브런치에서 오류를 해결한 후에는 main 브런치에 우선 �
 ### Gitignore
 
 .gitignore 파일은 필요없는 파일이 저장소에 추가되는것을 막습니다.
-![https://www.toptal.com/developers/gitignore](gitignore.io)에서 필요한 gitignore를 사용하되, 특별히 필요한 사항이 있다면 이후에 추가합니다.
+[gitignore.io](https://www.toptal.com/developers/gitignore)에서 필요한 gitignore를 사용하되, 특별히 필요한 사항이 있다면 이후에 추가합니다.
