@@ -16,10 +16,7 @@ ex)✨(blog): Create post model
 gitmoji로 작업의 성질을 나타낸 후, 변경이 일어난 범위를 적고, 한 문장으로 나타낼 수 있는 요약을 씁니다.
 
 그 아래 한 칸을 띈 후, 해당 커밋에 대한 자세한 설명을 적습니다.
-ex)Create Post model in blog app
-- add title
-- add content
-- add image
+포스트 모델 생성했습니다.
 
 마지막으로 한 칸을 띈 뒤에 이슈를 조작하는 문장을 적습니다.
 
@@ -33,10 +30,7 @@ close = 단순히 이슈를 닫을 때 사용합니다.
 ```
 ✨(blog): Create post model
 
-Create Post model in blog app
-- add title
-- add content
-- add image
+포스트 모델 생성했습니다.
 
 closes #1 #2 fixes #3 #4
 ```
