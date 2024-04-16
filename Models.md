@@ -19,3 +19,4 @@
         date date
     }
 ```
+`User ||--o| HealthInfo : last_health_info`
