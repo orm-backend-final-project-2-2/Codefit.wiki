@@ -216,9 +216,7 @@ WeeklyRoutine {
         int day_index
         int users_routine FK "UsersRoutine_id"
     }
-```
 
-```
 WeeklyRoutine }|--|| User : user
 WeeklyRoutine }|--|| UsersRoutine : users_routine
 ```
