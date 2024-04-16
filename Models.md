@@ -136,6 +136,7 @@ Routine }|--o| User : author
 Routine }|--o{ User : liked_users
 ```
 
+### MirroredRoutine 
 ```
 MirroredRoutine {
         int id PK
@@ -147,6 +148,7 @@ MirroredRoutine {
 MirroredRoutine ||--o| Routine : original_routine
 ```
 
+### ExerciseInRoutine 
 ```
 ExerciseInRoutine {
         int id PK
@@ -161,6 +163,7 @@ ExerciseInRoutine }|--|| MirroredRoutine : mirrored_routine
 ExerciseInRoutine }|--|| ExercisesInfo : exercise
 ```
 
+### ExerciseInRoutineAttribute 
 ```
 ExerciseInRoutineAttribute {
         int id PK
@@ -175,6 +178,7 @@ ExerciseInRoutineAttribute {
 ExerciseInRoutineAttribute ||--|| ExerciseInRoutine : exercise_in_routine
 ```
 
+### UsersRoutine 
 ```
 UsersRoutine {
         int id PK
@@ -190,6 +194,7 @@ UsersRoutine }|--o| Routine : routine
 UsersRoutine }|--|| MirroredRoutine : mirrored_routine
 ```
 
+### RoutineStreak 
 ```
 RoutineStreak {
         int id PK
@@ -202,6 +207,7 @@ RoutineStreak }|--|| User : user
 RoutineStreak }|--o| MirroredRoutine : mirrored_routine
 ```
 
+### WeeklyRoutine 
 ```
 WeeklyRoutine {
         int id PK
