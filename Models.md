@@ -13,9 +13,7 @@ User {
         datetime created_at
     }
 ```
-
 `User ||--o| HealthInfo : last_health_info`
-
 
 ## ExercisesInfo
 
@@ -29,7 +27,6 @@ ExercisesInfo {
         str video_url
     }
 ```
-
 `ExercisesInfo }|--|| User : author`
 
 ### FocusArea
@@ -40,7 +37,6 @@ FocusArea {
         str focus_area
     }
 ```
-
 `FocusArea }|--|| ExercisesInfo : exercise`
 
 ### ExerciseAttribute
@@ -55,7 +51,6 @@ ExerciseAttribute {
         bool need_duration
     }
 ```
-
 `ExerciseAttribute ||--|| ExercisesInfo : exercise`
 
 ## Community
@@ -71,11 +66,8 @@ Post {
         int like_count
     }
 ```
-
-
 `Post }o--|| User : author`  
 `Post }o--o{ User : liked_users`
-
 
 ### Commnet
 ```
@@ -86,11 +78,9 @@ Comment {
         str content
     }
 ```
+`Comment }o--|| User : author`  
+`Comment }o--|| Post : post`
 
-```
-Comment }o--|| User : author
-Comment }o--|| Post : post
-```
 
 ### SubComment
 ```
@@ -101,11 +91,8 @@ SubComment {
         str content
     }
 ```
-
-```
-SubComment }o--|| User : author
-SubComment }o--|| Comment : comment
-```
+`SubComment }o--|| User : author`  
+`SubComment }o--|| Comment : comment`
 
 ## MyHealthInfo
 
@@ -131,10 +118,9 @@ Routine {
         int liked_users FK "User_id"
         int like_count
     }
-
-Routine }|--o| User : author
-Routine }|--o{ User : liked_users
 ```
+`Routine }|--o| User : author`  
+`Routine }|--o{ User : liked_users`
 
 ### MirroredRoutine 
 ```
@@ -144,9 +130,8 @@ MirroredRoutine {
         str title
         str authored_name
     }
-
-MirroredRoutine ||--o| Routine : original_routine
 ```
+`MirroredRoutine ||--o| Routine : original_routine`
 
 ### ExerciseInRoutine 
 ```
@@ -157,11 +142,10 @@ ExerciseInRoutine {
         int exercise FK "Exercise_id"
         int order
     }
-
-ExerciseInRoutine }|--o| Routine : routine
-ExerciseInRoutine }|--|| MirroredRoutine : mirrored_routine
-ExerciseInRoutine }|--|| ExercisesInfo : exercise
 ```
+`ExerciseInRoutine }|--o| Routine : routine`  
+`ExerciseInRoutine }|--|| MirroredRoutine : mirrored_routine`  
+`ExerciseInRoutine }|--|| ExercisesInfo : exercise`
 
 ### ExerciseInRoutineAttribute 
 ```
@@ -174,9 +158,8 @@ ExerciseInRoutineAttribute {
         float speed
         float duration
     }
-
-ExerciseInRoutineAttribute ||--|| ExerciseInRoutine : exercise_in_routine
 ```
+`ExerciseInRoutineAttribute ||--|| ExerciseInRoutine : exercise_in_routine`
 
 ### UsersRoutine 
 ```
@@ -188,11 +171,10 @@ UsersRoutine {
         bool is_author
         bool need_update
     }
-
-UsersRoutine }|--|| User : user
-UsersRoutine }|--o| Routine : routine
-UsersRoutine }|--|| MirroredRoutine : mirrored_routine
 ```
+`UsersRoutine }|--|| User : user`  
+`UsersRoutine }|--o| Routine : routine`  
+`UsersRoutine }|--|| MirroredRoutine : mirrored_routine`
 
 ### RoutineStreak 
 ```
@@ -202,10 +184,9 @@ RoutineStreak {
         int mirrored_routine FK "MirroredRoutine_id"
         date date
     }
-
-RoutineStreak }|--|| User : user
-RoutineStreak }|--o| MirroredRoutine : mirrored_routine
 ```
+`RoutineStreak }|--|| User : user`  
+`RoutineStreak }|--o| MirroredRoutine : mirrored_routine`
 
 ### WeeklyRoutine 
 ```
@@ -215,7 +196,6 @@ WeeklyRoutine {
         int day_index
         int users_routine FK "UsersRoutine_id"
     }
-
-WeeklyRoutine }|--|| User : user
-WeeklyRoutine }|--|| UsersRoutine : users_routine
 ```
+`WeeklyRoutine }|--|| User : user`  
+`WeeklyRoutine }|--|| UsersRoutine : users_routine`
