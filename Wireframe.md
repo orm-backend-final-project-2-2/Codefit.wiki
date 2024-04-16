@@ -7,6 +7,12 @@
 ![마이페이지  마 - 내 프로필](https://github.com/soohyun020812/Portfolio_/assets/131852352/4f858c14-3e4c-46a3-95c2-a48c4270b349)
 >친구 목록
 ![마이페이지  마 - 친구목록](https://github.com/soohyun020812/Portfolio_/assets/131852352/e9832797-1b38-4846-8276-2e73573d5654)
+>내 운동기록
+![마이페이지  마 - 내 운동기록](https://github.com/soohyun020812/Portfolio_/assets/131852352/5d8bba12-e9af-436e-b6a0-6f2be0ca0b93)
+>찜한 운동
+![마이페이지  마 - 찜한 운동](https://github.com/soohyun020812/Portfolio_/assets/131852352/018c8cd5-291b-4771-8dc8-06a0b6a97fab)
+>계정 탈퇴
+![마이페이지  마 - 계정 탈퇴](https://github.com/soohyun020812/Portfolio_/assets/131852352/98b48d2d-6e20-4c2b-b125-1a59873a7031)
 
 ## 운동 정보
 >운동 정보 전체
