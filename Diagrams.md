@@ -3,6 +3,7 @@
 ## Entity-Relationship Diagram
 ```mermaid
 erDiagram
+%%account
     User {
         int id PK
         str email UK
@@ -13,7 +14,7 @@ erDiagram
     }
 
     User ||--o| HealthInfo : last_health_info
-
+%%my_health_info
     HealthInfo {
         int id PK
         int user FK "User_id"
@@ -44,7 +45,7 @@ erDiagram
     }
 
     MirroredRoutine ||--o| Routine : original_routine
-    
+%%exercises_info
     ExercisesInfo {
         int id PK
         int author FK "User_id"
@@ -74,7 +75,7 @@ erDiagram
     }
 
     ExerciseAttribute ||--|| ExercisesInfo : exercise
-
+%%my_healhth_info
     ExerciseInRoutine {
         int id PK
         int routine FK "Routine_id"
@@ -131,7 +132,7 @@ erDiagram
 
     WeeklyRoutine }|--|| User : user
     WeeklyRoutine }|--|| UsersRoutine : users_routine
-
+%%community
     Post {
         int id PK
         int author FK "User_id"
