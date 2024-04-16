@@ -131,9 +131,7 @@ Routine {
         int liked_users FK "User_id"
         int like_count
     }
-```
 
-```
 Routine }|--o| User : author
 Routine }|--o{ User : liked_users
 ```
@@ -145,8 +143,9 @@ MirroredRoutine {
         str title
         str authored_name
     }
+
+MirroredRoutine ||--o| Routine : original_routine
 ```
-`MirroredRoutine ||--o| Routine : original_routine`
 
 ```
 ExerciseInRoutine {
@@ -156,9 +155,7 @@ ExerciseInRoutine {
         int exercise FK "Exercise_id"
         int order
     }
-```
 
-```
 ExerciseInRoutine }|--o| Routine : routine
 ExerciseInRoutine }|--|| MirroredRoutine : mirrored_routine
 ExerciseInRoutine }|--|| ExercisesInfo : exercise
@@ -174,9 +171,9 @@ ExerciseInRoutineAttribute {
         float speed
         float duration
     }
-```
 
-`ExerciseInRoutineAttribute ||--|| ExerciseInRoutine : exercise_in_routine`
+ExerciseInRoutineAttribute ||--|| ExerciseInRoutine : exercise_in_routine
+```
 
 ```
 UsersRoutine {
@@ -187,9 +184,7 @@ UsersRoutine {
         bool is_author
         bool need_update
     }
-```
 
-```
 UsersRoutine }|--|| User : user
 UsersRoutine }|--o| Routine : routine
 UsersRoutine }|--|| MirroredRoutine : mirrored_routine
@@ -202,9 +197,7 @@ RoutineStreak {
         int mirrored_routine FK "MirroredRoutine_id"
         date date
     }
-```
 
-```
 RoutineStreak }|--|| User : user
 RoutineStreak }|--o| MirroredRoutine : mirrored_routine
 ```
