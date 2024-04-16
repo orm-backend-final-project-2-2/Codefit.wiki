@@ -111,7 +111,7 @@ SubComment }o--|| Comment : comment
 
 ### HealthInfo
 ```
-    HealthInfo {
+HealthInfo {
         int id PK
         int user FK "User_id"
         int age
@@ -124,7 +124,7 @@ SubComment }o--|| Comment : comment
 
 ### Routine
 ```
-    Routine {
+Routine {
         int id PK
         int author FK "User_id"
         str title
