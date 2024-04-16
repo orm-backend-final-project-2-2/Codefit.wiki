@@ -71,8 +71,11 @@ Post {
         int like_count
     }
 ```
-`Post }o--|| User : author`
-`Post }o--o{ User : liked_users`
+
+```
+Post }o--|| User : author
+Post }o--o{ User : liked_users
+```
 
 ### Commnet
 ```
@@ -161,6 +164,7 @@ ExerciseInRoutine }|--|| MirroredRoutine : mirrored_routine
 ExerciseInRoutine }|--|| ExercisesInfo : exercise
 ```
 
+```
 ExerciseInRoutineAttribute {
         int id PK
         int exercise_in_routine FK "ExerciseInRoutine_id"
