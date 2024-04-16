@@ -1,98 +1,166 @@
 # Diagrams
 
 ## Entity-Relationship Diagram
-
 ```mermaid
 erDiagram
-    Users {
+    User {
         int id PK
-        str name UK
         str email UK
+        str username UK
         str password
-        int health_info_id FK
+        int last_health_info FK "HealthInfo_id"
         datetime created_at
     }
 
-    HealthInfos {
+    User ||--o| HealthInfo : last_health_info
+
+    HealthInfo {
         int id PK
-        int user_id FK
-        int weight
-        int height
+        int user FK "User_id"
         int age
-        datetime created_at
+        float weight
+        float height
+        date date
     }
 
-    Exercises {
+    HealthInfo }|--|| User : user
+
+    Routine {
         int id PK
-        str difficulty
+        int author FK "User_id"
+        str title
+        int liked_users FK "User_id"
+        int like_count
+    }
+
+    Routine }|--o| User : author
+    Routine }|--o{ User : liked_users
+
+    MirroredRoutine {
+        int id PK
+        int original_routine FK "Routine_id"
+        str title
+        str authored_name
+    }
+
+    MirroredRoutine ||--o| Routine : original_routine
+    
+    ExercisesInfo {
+        int id PK
+        int author FK "User_id"
         str name
         str description
         str video_url
     }
 
-    Routines {
+    ExercisesInfo }|--|| User : author
+
+    FocusArea {
         int id PK
-        str routine_name
-        int likes
+        int exercise FK "Exercise_id"
+        str focus_area
     }
 
-    UsersRoutines {
+    FocusArea }|--|| ExercisesInfo : exercise
+
+    ExerciseAttribute {
         int id PK
-        int user_id FK
-        int routine_id FK
+        int exercise FK "Exercise_id"
+        bool need_set
+        bool need_rep
+        bool need_weight
+        bool need_speed
+        bool need_duration
     }
 
-    ExercisesInRoutine {
+    ExerciseAttribute ||--|| ExercisesInfo : exercise
+
+    ExerciseInRoutine {
         int id PK
-        int routine_id FK
-        int exercise_id FK
-        int index
-        int sets
-        int reps
+        int routine FK "Routine_id"
+        int mirrored_routine FK "MirroredRoutine_id"
+        int exercise FK "Exercise_id"
+        int order
     }
+
+    ExerciseInRoutine }|--o| Routine : routine
+    ExerciseInRoutine }|--|| MirroredRoutine : mirrored_routine
+    ExerciseInRoutine }|--|| ExercisesInfo : exercise
+
+    ExerciseInRoutineAttribute {
+        int id PK
+        int exercise_in_routine FK "ExerciseInRoutine_id"
+        int set
+        int rep
+        float weight
+        float speed
+        float duration
+    }
+
+    ExerciseInRoutineAttribute ||--|| ExerciseInRoutine : exercise_in_routine
+
+    UsersRoutine {
+        int id PK
+        int user FK "User_id"
+        int routine FK "Routine_id"
+        int mirrored_routine FK "MirroredRoutine_id"
+        bool is_author
+        bool need_update
+    }
+
+    UsersRoutine }|--|| User : user
+    UsersRoutine }|--o| Routine : routine
+    UsersRoutine }|--|| MirroredRoutine : mirrored_routine
+
+    RoutineStreak {
+        int id PK
+        int user_id FK "User_id"
+        int mirrored_routine FK "MirroredRoutine_id"
+        date date
+    }
+
+    RoutineStreak }|--|| User : user
+    RoutineStreak }|--o| MirroredRoutine : mirrored_routine
 
     WeeklyRoutine {
         int id PK
-        int user_id FK
+        int user FK "User_id"
         int day_index
-        int routine_id FK
+        int users_routine FK "UsersRoutine_id"
     }
 
-    Posts {
+    WeeklyRoutine }|--|| User : user
+    WeeklyRoutine }|--|| UsersRoutine : users_routine
+
+    Post {
         int id PK
-        int user_id FK
+        int author FK "User_id"
         str title
         str content
-        int views
-        int likes
+        int liked_users FK "User_id"
+        int like_count
     }
 
-    Comments {
+    Post }o--|| User : author
+    Post }o--o{ User : liked_users
+
+    Comment {
         int id PK
-        int post_id FK
-        int user_id FK
+        int author FK "User_id"
+        int post FK "Post_id"
         str content
     }
 
-    SubComments {
+    Comment }o--|| User : author
+    Comment }o--|| Post : post
+
+    SubComment {
         int id PK
-        int comment_id FK
-        int user_id FK
+        int author FK "User_id"
+        int comment FK "Comment_id"
         str content
     }
 
-    Users ||--o{ HealthInfos : has
-    Users ||--o{ WeeklyRoutine : plans
-    Users ||--o{ Posts : writes
-    Users ||--o{ Comments : writes
-    Users ||--o{ SubComments : writes
-    Users ||--o{ UsersRoutines : has
-    UsersRoutines ||--o{ Routines : has
-    Routines ||--o{ ExercisesInRoutine : includes
-    Exercises ||--o{ ExercisesInRoutine : included_in
-    WeeklyRoutine }|--o{ Routines : uses
-    Posts ||--o{ Comments : has
-    Comments ||--o{ SubComments : has
-
-
+    SubComment }o--|| User : author
+    SubComment }o--|| Comment : comment
 ```
