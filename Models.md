@@ -72,10 +72,10 @@ Post {
     }
 ```
 
-```
-Post }o--|| User : author
-Post }o--o{ User : liked_users
-```
+
+`Post }o--|| User : author`  
+`Post }o--o{ User : liked_users`
+
 
 ### Commnet
 ```
